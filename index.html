@@ -8,12 +8,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600&family=Noto+Sans+Gurmukhi:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
             sans: [
               'Inter',
               'Noto Sans Devanagari',
@@ -28,410 +30,334 @@
               'sans-serif'
             ],
           },
-          colors: {
-            slatebg: '#0b1120',
-            slatecard: '#111a2e',
-            slateborder: '#23314d',
-          },
         },
       },
     };
   </script>
   <style>
     body {
-      background-color: #faf8f5;
-      color: #18181b;
+      background-color: #f7f5f0;
+      color: #1c1917;
       font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Malayalam', 'Noto Sans Gurmukhi', system-ui, sans-serif;
     }
     .indic-text {
       font-family: 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Malayalam', 'Noto Sans Gurmukhi', 'Inter', sans-serif;
-      line-height: 1.85;
+      line-height: 1.9;
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-stone-900 selection:text-stone-50">
-  <!-- Top Header -->
-  <header class="border-b border-stone-200 bg-white sticky top-0 z-20">
-    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <!-- Brand Mark SVG -->
-        <div class="w-10 h-10 rounded-lg bg-stone-900 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 text-stone-50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17m-6-9l-3 5h6l-3-5zm12 0l-3 5h6l-3-5zM6 20h12M9 7h6" />
-          </svg>
+<body class="min-h-screen antialiased selection:bg-[#1e3a2f] selection:text-white">
+  <!-- Top Masthead -->
+  <header class="border-b border-stone-300 bg-[#fdfcfa]">
+    <div class="w-full max-w-5xl mx-auto px-4 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-stone-500 mb-1">
+          AI Legal &amp; Administrative Translation 
         </div>
-        <div>
-          <div class="flex items-center gap-2.5">
-            <h1 class="text-xl font-bold tracking-tight text-stone-900">NyayaBridge</h1>
-            <span class="text-xs font-medium px-2 py-0.5 rounded bg-stone-100 text-stone-600 border border-stone-200">
-              Legal &amp; Civic Desk
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm text-stone-600">
-            Verbatim &amp; plain-language legal document translation, citizen brief, and audio reader
-          </p>
-        </div>
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-stone-900">
+          NyayaAI
+        </h1>
       </div>
 
-      <div class="flex items-center gap-2 self-start sm:self-auto">
-        <span id="modeBadge" class="text-xs font-medium px-3 py-1.5 rounded-md bg-stone-100 text-stone-700 border border-stone-200">
-          English + 9 Indian Languages
-        </span>
+      <div class="flex flex-wrap items-center gap-4 text-xs text-stone-600">
+        <span>Supports 10 Languages</span>
+        <span class="text-stone-300">|</span>
+        <span>Verbatim &amp; Citizen Brief</span>
       </div>
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-    <!-- Status / Toast Banner (Replaces alert/confirm) -->
-    <div id="statusBanner" class="hidden rounded-lg border px-4 py-3 text-sm flex items-center justify-between gap-3 transition-all" role="alert">
+  <main class="w-full max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-8">
+    <!-- Status Banner (Replaces alert/confirm) -->
+    <div id="statusBanner" class="hidden border-l-2 border-stone-800 bg-white px-4 py-3 text-sm flex items-center justify-between gap-3" role="alert">
       <span id="statusText"></span>
-      <button type="button" onclick="hideStatus()" class="text-xs uppercase tracking-wider font-semibold opacity-80 hover:opacity-100 p-1">
-        Dismiss
+      <button type="button" onclick="hideStatus()" class="text-xs underline underline-offset-4 font-medium text-stone-600 hover:text-stone-900">
+        Close
       </button>
     </div>
 
-    <!-- Input & Sample Presets Grid -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Left: Document Input Card -->
-      <div class="lg:col-span-7 bg-white border border-stone-200 rounded-xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-semibold text-stone-900">Paste or Upload Legal / Gov Document</h2>
-            <p class="text-xs text-stone-500">Select your preferred language for verbatim translation and citizen notes</p>
-          </div>
-
-          <div class="w-full sm:w-60 shrink-0">
-            <label for="languageSelect" class="block text-xs font-semibold text-stone-700 mb-1">
-              Preferred Language
-            </label>
-            <select id="languageSelect" class="w-full rounded-lg bg-[#faf8f5] border border-stone-300 text-stone-900 text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stone-800">
-              <option value="English">English</option>
-              <option value="Hindi">Hindi (हिन्दी)</option>
-              <option value="Tamil">Tamil (தமிழ்)</option>
-              <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
-              <option value="Telugu">Telugu (తెలుగు)</option>
-              <option value="Marathi">Marathi (मराठी)</option>
-              <option value="Bengali">Bengali (বাংলা)</option>
-              <option value="Gujarati">Gujarati (ગુજરાતી)</option>
-              <option value="Malayalam">Malayalam (മലയാളം)</option>
-              <option value="Punjabi">Punjabi (ਪੰਜਾਬੀ)</option>
-            </select>
-          </div>
+    <!-- Single-Column Editorial Workbench -->
+    <section class="bg-[#fdfcfa] border border-stone-300 p-6 sm:p-8 space-y-6">
+      <!-- Top Control Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-stone-200">
+        <div>
+          <h2 class="font-serif text-xl font-medium text-stone-900">Source Document</h2>
+          <p class="text-xs text-stone-600 mt-0.5">
+            Upload a PDF or paste a legal notice, government circular, or declaration below.
+          </p>
         </div>
 
-        <!-- Sample Preset Buttons -->
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <span class="text-xs font-medium text-stone-500">Load sample:</span>
-          <button type="button" onclick="loadSample('rent')" class="text-xs font-medium px-3 py-1.5 rounded-md bg-[#faf8f5] hover:bg-stone-100 text-stone-800 border border-stone-300 transition cursor-pointer">
+        <div class="w-full sm:w-64">
+          <label for="languageSelect" class="block text-xs font-medium text-stone-700 mb-1.5">
+            Output Language
+          </label>
+          <select id="languageSelect" class="w-full bg-white border border-stone-300 text-stone-900 text-sm px-3 py-2 focus:outline-none focus:border-stone-800">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi (हिन्दी)</option>
+            <option value="Tamil">Tamil (தமிழ்)</option>
+            <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+            <option value="Telugu">Telugu (తెలుగు)</option>
+            <option value="Marathi">Marathi (मराठी)</option>
+            <option value="Bengali">Bengali (বাংলা)</option>
+            <option value="Gujarati">Gujarati (ગુજરાતી)</option>
+            <option value="Malayalam">Malayalam (മലയാളം)</option>
+            <option value="Punjabi">Punjabi (ਪੰਜਾਬੀ)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Sample Links & File Upload Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-stone-600">
+          <span class="font-medium text-stone-800">Sample texts:</span>
+          <button type="button" onclick="loadSample('rent')" class="underline underline-offset-4 decoration-stone-400 hover:decoration-stone-900 hover:text-stone-900 cursor-pointer">
             Rent Eviction Notice
           </button>
-          <button type="button" onclick="loadSample('housing')" class="text-xs font-medium px-3 py-1.5 rounded-md bg-[#faf8f5] hover:bg-stone-100 text-stone-800 border border-stone-300 transition cursor-pointer">
-            Housing Subsidy Undertaking
+          <span class="text-stone-300">/</span>
+          <button type="button" onclick="loadSample('housing')" class="underline underline-offset-4 decoration-stone-400 hover:decoration-stone-900 hover:text-stone-900 cursor-pointer">
+            Housing Subsidy Form
           </button>
-          <button type="button" onclick="loadSample('tax')" class="text-xs font-medium px-3 py-1.5 rounded-md bg-[#faf8f5] hover:bg-stone-100 text-stone-800 border border-stone-300 transition cursor-pointer">
+          <span class="text-stone-300">/</span>
+          <button type="button" onclick="loadSample('tax')" class="underline underline-offset-4 decoration-stone-400 hover:decoration-stone-900 hover:text-stone-900 cursor-pointer">
             CBDT Tax Circular
           </button>
         </div>
 
-        <!-- File Upload & Drag-and-Drop Zone -->
-        <div id="dropZone" class="rounded-lg border border-dashed border-stone-300 bg-[#faf8f5] hover:border-stone-500 p-4 transition">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <label for="fileInput" class="text-xs font-semibold text-stone-800 cursor-pointer">
-                Upload or Drag &amp; Drop Document (.pdf, .txt, .md)
-              </label>
-              <p class="text-[11px] text-stone-500 mt-0.5">
-                PDFs are parsed locally in your browser using PDF.js page-by-page; extracted text appears below so you can review, edit, or combine with pasted text.
-              </p>
-            </div>
-            <input id="fileInput" type="file" accept=".txt,.md,.pdf,text/plain,application/pdf" class="text-xs text-stone-700 file:mr-3 file:py-2 file:px-3 file:rounded-md file:border file:border-stone-300 file:text-xs file:font-semibold file:bg-white file:text-stone-800 hover:file:bg-stone-100 cursor-pointer" />
-          </div>
-
-          <!-- PDF / File Extraction Metadata Bar -->
-          <div id="fileMetaBar" class="hidden mt-3 pt-3 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="metaFileName" class="font-semibold text-stone-900"></span>
-              <span id="metaPageCount" class="px-2 py-0.5 rounded bg-white text-stone-700 border border-stone-200 font-medium"></span>
-              <span id="metaExtractStatus" class="px-2 py-0.5 rounded bg-white text-stone-600 border border-stone-200"></span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" id="togglePdfPreviewBtn" onclick="togglePdfPreview()" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 transition cursor-pointer">
-                Preview Extracted Text
-              </button>
-              <button type="button" onclick="clearUploadedFile()" class="text-[11px] font-semibold px-2.5 py-1 rounded bg-white hover:bg-stone-100 text-red-700 border border-stone-300 transition cursor-pointer">
-                Remove File
-              </button>
-            </div>
-          </div>
-
-          <!-- Optional Collapsible Extracted Text Preview -->
-          <div id="pdfPreviewBox" class="hidden mt-3 rounded-lg bg-white border border-stone-200 p-3 max-h-40 overflow-y-auto">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">
-              Extracted PDF Text Snapshot
-            </div>
-            <pre id="pdfPreviewText" class="text-xs text-stone-700 whitespace-pre-wrap leading-relaxed"></pre>
-          </div>
+        <div id="dropZone" class="flex items-center gap-2 border border-stone-300 bg-[#f7f5f0] px-3 py-2">
+          <label for="fileInput" class="font-medium text-stone-800 cursor-pointer whitespace-nowrap">
+            Attach PDF / TXT:
+          </label>
+          <input id="fileInput" type="file" accept=".txt,.md,.pdf,text/plain,application/pdf" class="text-xs text-stone-600 file:mr-2 file:py-1 file:px-2.5 file:border file:border-stone-300 file:text-xs file:font-medium file:bg-white file:text-stone-800 hover:file:bg-stone-100 cursor-pointer" />
         </div>
+      </div>
 
-        <!-- Document Textarea -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="docInput" class="text-xs font-semibold text-stone-700">Document Text</label>
-            <span id="charCount" class="text-xs text-stone-500">0 characters</span>
-          </div>
-          <textarea id="docInput" rows="10" placeholder="Paste an Indian legal notice, rental agreement clause, government scheme form, court order, or tax circular here..." class="w-full rounded-lg bg-[#faf8f5] border border-stone-300 text-stone-900 placeholder-stone-400 text-sm p-3.5 leading-relaxed focus:outline-none focus:ring-2 focus:ring-stone-800"></textarea>
+      <!-- PDF / File Extraction Metadata Bar -->
+      <div id="fileMetaBar" class="hidden border border-stone-200 bg-[#f7f5f0] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="metaFileName" class="font-medium text-stone-900"></span>
+          <span id="metaPageCount" class="font-mono text-[11px] text-stone-600"></span>
+          <span id="metaExtractStatus" class="font-mono text-[11px] text-stone-600"></span>
         </div>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-          <button id="analyzeBtn" type="button" onclick="handleAnalyze()" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm px-5 py-3 transition cursor-pointer">
-            <svg id="spinnerIcon" class="hidden animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-            </svg>
-            <span id="analyzeBtnText">Translate, Summarize &amp; Localize</span>
+        <div class="flex items-center gap-3">
+          <button type="button" id="togglePdfPreviewBtn" onclick="togglePdfPreview()" class="hidden underline underline-offset-4 text-stone-700 hover:text-stone-950 cursor-pointer">
+            Preview Extracted Text
           </button>
-          <button type="button" onclick="clearAll()" class="rounded-lg bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-medium text-sm px-4 py-3 transition cursor-pointer">
-            Clear
+          <button type="button" onclick="clearUploadedFile()" class="underline underline-offset-4 text-red-700 hover:text-red-900 cursor-pointer">
+            Remove
           </button>
         </div>
       </div>
 
-      <!-- Right: How NyayaBridge Helps Citizens Card -->
-      <div class="lg:col-span-5 bg-white border border-stone-200 rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
-        <div class="space-y-4">
-          <h2 class="text-base sm:text-lg font-semibold text-stone-900">What This Report Covers</h2>
-          <ul class="space-y-3 text-sm text-stone-700">
-            <li class="flex items-start gap-3 rounded-lg bg-[#faf8f5] border border-stone-200 p-3">
-              <span class="w-6 h-6 rounded bg-stone-200 text-stone-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-              <div>
-                <p class="font-semibold text-stone-900">Verbatim &amp; Plain-Language Rendering</p>
-                <p class="text-xs text-stone-600 mt-0.5">Keeps dates, rupee figures, names, and statutory citations intact in your chosen language alongside plain explanations.</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3 rounded-lg bg-[#faf8f5] border border-stone-200 p-3">
-              <span class="w-6 h-6 rounded bg-stone-200 text-stone-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <div>
-                <p class="font-semibold text-stone-900">Structured Closing Brief</p>
-                <p class="text-xs text-stone-600 mt-0.5">Separates detailed bullet points, key notes, required actions, civilian impact, summary, glossary, and figure audit.</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3 rounded-lg bg-[#faf8f5] border border-stone-200 p-3">
-              <span class="w-6 h-6 rounded bg-stone-200 text-stone-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-              <div>
-                <p class="font-semibold text-stone-900">Voice Readout &amp; File Export</p>
-                <p class="text-xs text-stone-600 mt-0.5">Reads end notes aloud in your selected language or English, and exports UTF-8 reports for sharing or printing.</p>
-              </div>
-            </li>
-          </ul>
+      <!-- Optional Collapsible Extracted Text Preview -->
+      <div id="pdfPreviewBox" class="hidden border border-stone-200 bg-white p-3.5 max-h-40 overflow-y-auto">
+        <div class="text-[11px] font-mono uppercase tracking-wider text-stone-500 mb-1">
+          Extracted PDF Text
         </div>
+        <pre id="pdfPreviewText" class="text-xs text-stone-700 whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
 
-        <div class="rounded-lg bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 leading-relaxed">
-          <strong class="font-semibold">Notice:</strong> Legal notices, tax circulars, and government declarations carry deadlines and statutory penalties. Confirm dates, amounts, and rights with a qualified advocate, chartered accountant, or local legal aid clinic.
+      <!-- Document Textarea -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="docInput" class="text-xs font-medium text-stone-700">Document Text</label>
+          <span id="charCount" class="font-mono text-[11px] text-stone-500">0 chars</span>
+        </div>
+        <textarea id="docInput" rows="10" placeholder="Paste the full text of a legal notice, court order, tax circular, or government application form..." class="w-full bg-white border border-stone-300 text-stone-900 placeholder-stone-400 text-sm p-4 leading-relaxed focus:outline-none focus:border-stone-800"></textarea>
+      </div>
+
+      <!-- Primary Submit Row -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-stone-200">
+        <p class="text-[11px] text-stone-500 max-w-lg leading-relaxed">
+          For informational and legal-aid triage use only. Always verify dates, monetary figures, and statutory remedies with an advocate.
+        </p>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="clearAll()" class="border border-stone-300 bg-white hover:bg-stone-100 text-stone-700 text-xs font-medium px-4 py-2.5 transition cursor-pointer">
+            Reset
+          </button>
+          <button id="analyzeBtn" type="button" onclick="handleAnalyze()" class="inline-flex items-center justify-center gap-2 bg-[#1e3a2f] hover:bg-[#162b23] text-white font-medium text-xs sm:text-sm px-5 py-2.5 transition cursor-pointer">
+            <svg id="spinnerIcon" class="hidden animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span id="analyzeBtnText">Translate &amp; Prepare Brief</span>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- Output Section -->
-    <section id="outputSection" class="hidden bg-white border border-stone-200 rounded-xl p-5 sm:p-6 space-y-6">
-      <!-- Top Result Bar -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-stone-200 pb-4">
-        <div class="space-y-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="outDocType" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-stone-100 text-stone-800 border border-stone-200">
+    <section id="outputSection" class="hidden bg-[#fdfcfa] border border-stone-300 p-6 sm:p-8 space-y-6">
+      <!-- Report Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-stone-300 pb-5">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <span id="outDocType" class="font-mono uppercase tracking-wider text-stone-700">
               Legal Document
             </span>
-            <span id="outRiskBadge" class="text-xs font-bold px-2.5 py-1 rounded border">
+            <span class="text-stone-300">&bull;</span>
+            <span id="outRiskBadge" class="font-medium px-2 py-0.5 border">
               Risk: Medium
             </span>
-            <span id="outSourceTag" class="text-xs font-medium px-2.5 py-1 rounded bg-[#faf8f5] text-stone-600 border border-stone-200">
-              Report Ready
+            <span class="text-stone-300">&bull;</span>
+            <span id="outSourceTag" class="text-stone-500">
+              Prepared
             </span>
           </div>
-          <h2 class="text-lg sm:text-xl font-bold text-stone-900 pt-1">Verbatim Translation, Citizen Brief &amp; Voice Reader</h2>
+          <h2 class="font-serif text-2xl font-semibold text-stone-900">Translated Document &amp; Citizen Brief</h2>
         </div>
 
-        <!-- Copy & Multi-Language Download Actions -->
+        <!-- Export & Copy Controls -->
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="copyReport()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2.5 rounded-lg bg-[#faf8f5] hover:bg-stone-100 text-stone-800 border border-stone-300 transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span id="copyBtnLabel">Copy Full Report</span>
+          <button type="button" onclick="copyReport()" class="text-xs font-medium px-3 py-2 border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 transition cursor-pointer">
+            <span id="copyBtnLabel">Copy Text</span>
           </button>
-          <button type="button" onclick="downloadReport('regional')" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            <span id="downloadRegionalLabel">Download Preferred Language Report</span>
+          <button type="button" onclick="downloadReport('regional')" class="text-xs font-medium px-3.5 py-2 bg-[#1e3a2f] hover:bg-[#162b23] text-white transition cursor-pointer">
+            <span id="downloadRegionalLabel">Download Report</span>
           </button>
-          <button type="button" onclick="downloadReport('bilingual')" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-lg bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
+          <button type="button" onclick="downloadReport('bilingual')" class="text-xs font-medium px-3 py-2 border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 transition cursor-pointer">
             Download Bilingual (.txt)
           </button>
         </div>
       </div>
 
-      <!-- AI Voice Assistant Bar -->
-      <div class="rounded-xl bg-[#faf8f5] border border-stone-200 p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="flex items-start sm:items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-white border border-stone-200 flex items-center justify-center text-stone-800 shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73" />
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="text-sm font-bold text-stone-900">Voice Assistant (End Notes &amp; Summary)</h3>
-              <span id="voiceStatusPill" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white text-stone-600 border border-stone-200">
-                Ready
-              </span>
-            </div>
-            <p class="text-xs text-stone-600 mt-0.5">
-              Reads the closing notes and summary aloud in your chosen language or English.
-            </p>
-          </div>
+      <!-- Audio Reader Strip -->
+      <div class="border border-stone-200 bg-[#f7f5f0] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-semibold text-stone-900">Audio Reader (End Notes):</span>
+          <span id="voiceStatusPill" class="font-mono text-[11px] text-stone-600">
+            Ready
+          </span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <select id="voiceSectionSelect" class="rounded-lg bg-white border border-stone-300 text-stone-900 text-xs px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stone-800">
+          <select id="voiceSectionSelect" class="bg-white border border-stone-300 text-stone-900 text-xs px-2.5 py-1.5 focus:outline-none focus:border-stone-800">
             <option value="regional_summary">Preferred Language Brief</option>
             <option value="en_summary">English Summary &amp; Impact</option>
-            <option value="en_actions">English Actions to Take</option>
+            <option value="en_actions">English Action Needed</option>
             <option value="regional_verbatim">Preferred Language Verbatim</option>
           </select>
 
-          <button type="button" id="playVoiceBtn" onclick="playAiVoice()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-white transition cursor-pointer">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
-            </svg>
-            <span id="playVoiceLabel">Listen Now</span>
+          <button type="button" id="playVoiceBtn" onclick="playAiVoice()" class="text-xs font-medium px-3.5 py-1.5 bg-stone-900 hover:bg-stone-800 text-white transition cursor-pointer">
+            <span id="playVoiceLabel">Listen</span>
           </button>
 
-          <button type="button" id="stopVoiceBtn" onclick="stopAiVoice()" class="hidden inline-flex items-center gap-1 text-xs font-semibold px-3 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 transition cursor-pointer">
+          <button type="button" id="stopVoiceBtn" onclick="stopAiVoice()" class="hidden text-xs font-medium px-3 py-1.5 bg-white hover:bg-red-50 text-red-800 border border-red-300 transition cursor-pointer">
             Stop
           </button>
         </div>
       </div>
 
-      <!-- Hidden Audio Player for Gemini TTS WAV playback -->
+      <!-- Gemini TTS WAV playback -->
       <audio id="aiTtsAudio" class="hidden"></audio>
 
-      <!-- Tabs -->
-      <div class="flex flex-wrap gap-2">
-        <button type="button" id="tabRegional" onclick="switchTab('regional')" class="text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg bg-stone-900 text-white transition cursor-pointer">
+      <!-- Document View Tabs -->
+      <div class="flex border-b border-stone-300 gap-6">
+        <button type="button" id="tabRegional" onclick="switchTab('regional')" class="pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-stone-900 text-stone-900 transition cursor-pointer">
           <span id="regionalTabLabel">Preferred Language (Verbatim + Brief)</span>
         </button>
-        <button type="button" id="tabSimple" onclick="switchTab('simple')" class="text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg bg-[#faf8f5] hover:bg-stone-100 text-stone-700 border border-stone-300 transition cursor-pointer">
-          Simple English + Detailed End-of-Report Brief
+        <button type="button" id="tabSimple" onclick="switchTab('simple')" class="pb-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-900 transition cursor-pointer">
+          Simple English + Detailed Brief
         </button>
       </div>
 
-      <!-- Tab 1: Preferred Regional Language (Verbatim + Full End-of-Report Brief) -->
-      <div id="panelRegional" class="space-y-6">
-        <!-- Verbatim Legal Document Translation in Preferred Language -->
-        <div class="rounded-xl bg-[#faf8f5] border border-stone-200 p-4 sm:p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-stone-200 pb-3 mb-4">
-            <h3 id="outRegionalVerbatimHeading" class="text-base sm:text-lg font-bold text-stone-900">
+      <!-- Tab 1: Preferred Language (Verbatim + End-of-Report Brief) -->
+      <div id="panelRegional" class="space-y-8 pt-2">
+        <div>
+          <div class="flex items-baseline justify-between border-b border-stone-200 pb-2 mb-3">
+            <h3 id="outRegionalVerbatimHeading" class="font-serif text-lg font-medium text-stone-900">
               Verbatim Translation of Original Legal Document
             </h3>
-            <span class="text-xs px-2.5 py-1 rounded bg-white text-stone-700 border border-stone-200 font-medium">
-              Clause-for-Clause Translation
-            </span>
+            <span class="font-mono text-[11px] text-stone-500">Clause-for-clause</span>
           </div>
-          <div id="outRegionalVerbatim" class="indic-text text-sm sm:text-base text-stone-900 whitespace-pre-line"></div>
+          <div id="outRegionalVerbatim" class="indic-text text-sm sm:text-[15px] text-stone-900 whitespace-pre-line bg-white border border-stone-200 p-5"></div>
         </div>
 
-        <!-- Detailed End-of-Report Brief in Preferred Language -->
-        <div class="rounded-xl bg-[#faf8f5] border border-stone-200 p-4 sm:p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-stone-200 pb-3 mb-4">
-            <h3 id="outRegionalBriefHeading" class="text-base sm:text-lg font-bold text-stone-900">
-              End-of-Report Citizen Brief (Preferred Language)
+        <div>
+          <div class="flex items-baseline justify-between border-b border-stone-200 pb-2 mb-3">
+            <h3 id="outRegionalBriefHeading" class="font-serif text-lg font-medium text-stone-900">
+              End-of-Report Citizen Brief
             </h3>
-            <span class="text-xs text-stone-500">Bullets, Notes, Actions, Impact &amp; Summary</span>
+            <span class="font-mono text-[11px] text-stone-500">Notes, Actions &amp; Summary</span>
           </div>
-          <div id="outRegionalBody" class="indic-text text-sm sm:text-base text-stone-900 whitespace-pre-line"></div>
+          <div id="outRegionalBody" class="indic-text text-sm sm:text-[15px] text-stone-900 whitespace-pre-line bg-white border border-stone-200 p-5"></div>
         </div>
       </div>
 
       <!-- Tab 2: Simple English + Structured End-of-Report Brief -->
-      <div id="panelSimple" class="hidden space-y-6">
-        <!-- Simple English Translation -->
-        <div class="rounded-xl bg-[#faf8f5] border border-stone-200 p-4 sm:p-5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2.5">
-            Plain-English Translation (Clause-by-Clause Simplified)
+      <div id="panelSimple" class="hidden space-y-6 pt-2">
+        <!-- Plain English Translation -->
+        <div class="bg-white border border-stone-200 p-5">
+          <h3 class="font-serif text-base font-semibold text-stone-900 border-b border-stone-200 pb-2 mb-3">
+            Plain-English Translation
           </h3>
           <div id="outSimpleEnglish" class="text-sm text-stone-800 whitespace-pre-line leading-relaxed"></div>
         </div>
 
-        <!-- Detailed End-of-Report Brief Block -->
-        <div class="rounded-xl bg-[#faf8f5] border border-stone-200 p-4 sm:p-6 space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-stone-200 pb-3">
-            <h3 id="briefSectionTitle" class="text-base sm:text-lg font-bold text-stone-900">Comprehensive End-of-Report Brief</h3>
-            <span class="text-xs font-semibold text-stone-600">Citizen Legal Brief</span>
+        <!-- Dedicated Structured Boxes -->
+        <div class="space-y-4">
+          <div class="flex items-baseline justify-between border-b border-stone-200 pb-2">
+            <h3 id="briefSectionTitle" class="font-serif text-lg font-semibold text-stone-900">End-of-Report Citizen Brief</h3>
+            <span class="font-mono text-[11px] text-stone-500">Structured Notes</span>
           </div>
 
-          <!-- Dedicated Boxes: 1. Detailed Explanation (Bullet Points), 2. Key Notes, 3. Action Needed, 4. How It Impacts the Civilian -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="rounded-lg bg-white border border-stone-200 p-4">
-              <h4 id="titleDetailedBullets" class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-2.5">
+            <div class="bg-white border border-stone-200 p-4">
+              <h4 id="titleDetailedBullets" class="text-xs font-semibold text-stone-900 border-b border-stone-200 pb-2 mb-3">
                 Detailed Explanation — Bullet Points
               </h4>
-              <ul id="outKeyFindings" class="list-disc list-inside space-y-2 text-sm text-stone-700"></ul>
+              <ul id="outKeyFindings" class="list-disc list-inside space-y-2 text-sm text-stone-700 leading-relaxed"></ul>
             </div>
 
-            <div class="rounded-lg bg-white border border-stone-200 p-4">
-              <h4 id="titleKeyNotes" class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-2.5">
+            <div class="bg-white border border-stone-200 p-4">
+              <h4 id="titleKeyNotes" class="text-xs font-semibold text-stone-900 border-b border-stone-200 pb-2 mb-3">
                 Key Notes &amp; End Notes
               </h4>
-              <ul id="outKeyNotes" class="list-disc list-inside space-y-2 text-sm text-stone-700"></ul>
+              <ul id="outKeyNotes" class="list-disc list-inside space-y-2 text-sm text-stone-700 leading-relaxed"></ul>
             </div>
 
-            <div class="rounded-lg bg-white border border-stone-300 p-4">
-              <h4 id="titleActionNeeded" class="text-xs font-bold uppercase tracking-wider text-stone-900 mb-2.5">
+            <div class="bg-white border border-stone-300 p-4">
+              <h4 id="titleActionNeeded" class="text-xs font-semibold text-stone-900 border-b border-stone-200 pb-2 mb-3">
                 Action Needed
               </h4>
-              <ol id="outActionsToTake" class="list-decimal list-inside space-y-2 text-sm text-stone-800"></ol>
+              <ol id="outActionsToTake" class="list-decimal list-inside space-y-2 text-sm text-stone-800 leading-relaxed"></ol>
             </div>
 
-            <div class="rounded-lg bg-white border border-stone-200 p-4">
-              <h4 id="titleCivilianImpact" class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-1.5">
+            <div class="bg-white border border-stone-200 p-4">
+              <h4 id="titleCivilianImpact" class="text-xs font-semibold text-stone-900 border-b border-stone-200 pb-2 mb-3">
                 How It Impacts the Civilian
               </h4>
               <p id="outCitizenImpact" class="text-sm text-stone-700 leading-relaxed"></p>
             </div>
           </div>
 
-          <!-- Final Executive Summary -->
-          <div class="rounded-lg bg-white border border-stone-200 p-4">
-            <h4 id="titleFinalSummary" class="text-xs font-bold uppercase tracking-wider text-stone-900 mb-1.5">
+          <!-- Final Summary -->
+          <div class="bg-white border border-stone-200 p-4">
+            <h4 id="titleFinalSummary" class="text-xs font-semibold text-stone-900 border-b border-stone-200 pb-2 mb-2.5">
               Final End-of-Report Summary
             </h4>
             <p id="outExecSummary" class="text-sm text-stone-800 leading-relaxed"></p>
           </div>
 
-          <!-- 6. Verification Audit & Legal Jargon Glossary -->
+          <!-- Verification Audit & Glossary -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="rounded-lg bg-white border border-stone-200 p-4">
-              <h4 id="titleVerificationAudit" class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-2">
+            <div class="bg-white border border-stone-200 p-4">
+              <h4 id="titleVerificationAudit" class="text-xs font-semibold text-stone-900 border-b border-stone-200 pb-2 mb-2.5">
                 Statutory, Date &amp; Figure Audit
               </h4>
               <ul id="outVerificationAudit" class="list-disc list-inside space-y-1.5 text-xs text-stone-700"></ul>
             </div>
 
-            <div class="rounded-lg bg-white border border-stone-200 p-4">
-              <h4 id="titleLegalGlossary" class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-2">
-                Legal Jargon Decoded
+            <div class="bg-white border border-stone-200 p-4">
+              <h4 id="titleLegalGlossary" class="text-xs font-semibold text-stone-900 border-b border-stone-200 pb-2 mb-2.5">
+                Legal Terms Simplified
               </h4>
               <ul id="outLegalGlossary" class="list-disc list-inside space-y-1.5 text-xs text-stone-700"></ul>
             </div>
           </div>
 
           <!-- Disclaimer -->
-          <p id="outDisclaimer" class="text-xs text-stone-500 border-t border-stone-200 pt-3 leading-relaxed"></p>
+          <p id="outDisclaimer" class="text-xs text-stone-500 pt-2 leading-relaxed"></p>
         </div>
       </div>
     </section>
@@ -645,7 +571,7 @@ Subject: Extension of due dates for filing specified Income-tax Returns and Audi
 
     function updateCharCount() {
       if (charCountEl && docInputEl) {
-        charCountEl.textContent = `${docInputEl.value.length.toLocaleString()} characters`;
+        charCountEl.textContent = `${docInputEl.value.length.toLocaleString()} chars`;
       }
     }
 
@@ -1393,7 +1319,7 @@ ${sourceText.slice(0, 60000)}
       const btnText = document.getElementById('analyzeBtnText');
       btn.disabled = isLoading;
       spinner.classList.toggle('hidden', !isLoading);
-      btnText.textContent = isLoading ? 'Analyzing & Translating...' : 'Translate, Summarize & Localize';
+      btnText.textContent = isLoading ? 'Preparing Brief...' : 'Translate & Prepare Brief';
     }
 
     async function handleAnalyze() {
@@ -1484,13 +1410,13 @@ ${sourceText.slice(0, 60000)}
       if (tab === 'simple') {
         panelSimple.classList.remove('hidden');
         panelRegional.classList.add('hidden');
-        tabSimple.className = 'text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg bg-stone-900 text-white transition cursor-pointer';
-        tabRegional.className = 'text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg bg-[#faf8f5] hover:bg-stone-100 text-stone-700 border border-stone-300 transition cursor-pointer';
+        tabSimple.className = 'pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-stone-900 text-stone-900 transition cursor-pointer';
+        tabRegional.className = 'pb-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-900 transition cursor-pointer';
       } else {
         panelSimple.classList.add('hidden');
         panelRegional.classList.remove('hidden');
-        tabRegional.className = 'text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg bg-stone-900 text-white transition cursor-pointer';
-        tabSimple.className = 'text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg bg-[#faf8f5] hover:bg-stone-100 text-stone-700 border border-stone-300 transition cursor-pointer';
+        tabRegional.className = 'pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-stone-900 text-stone-900 transition cursor-pointer';
+        tabSimple.className = 'pb-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-900 transition cursor-pointer';
       }
     }
 
